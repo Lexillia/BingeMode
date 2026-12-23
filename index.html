@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>BingeMode</title>
+    <meta name="description" content="Search TV shows, see how long a series will take at your pace, and discover new shows through their cast. Powered by TVmaze.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/preload.js"></script>
+</head>
+
+<body>
+   <!-- landing page section -->
+    <section id="landing" class="landing">
+        <div class="landing-content">
+        <h1 id="landing-title" class="landing-brand"><span class="brand-mark">▶</span><span class="brand-a">Binge</span><span class="brand-b">Mode</span></h1>
+        <h2 class="landing-question">How long will it take?</h2>
+        <p class="landing-tagline">Find a show and finish at your own pace</p>
+        <button type="button" id="landing-start" class="btn btn-primary landing-btn">Get started</button>
+        </div>
+    </section>
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- site header -->
+    <header class="site-header">
+        <div class="container header-inner">
+        <a class="brand" href="./">
+            <span class="brand-mark">▶</span>
+            <span><span class="brand-a">Binge</span><span class="brand-b">Mode</span></span>
+        </a>
+        <nav class="site-nav">
+            <button type="button" class="nav-btn" id="nav-discover">
+            <span class="nav-icon"></span><span>Discover</span>
+            </button>
+            <button type="button" class="nav-btn" id="nav-watchlist">
+            <span class="nav-icon"></span><span>My watchlist</span>
+            <span class="count-badge" id="watchlist-count">0</span>
+            </button>
+        </nav>
+        </div>
+    </header>
+
+    <main id="main" class="container" tabindex="-1">
+        <!--discover content-->
+        <section id="view-discover">
+            <div class="intro">
+                <h1 id="discover-title">How long will it take to binge?</h1>
+                <p class="intro-info">
+                    BingeMode is for series fans who juggle a busy week. Find a show and finish at your own pace. 
+                </p>
+            </div>
+
+            <form id="search-form" class="search-card" role="search" novalidate>
+            <fieldset class="mode-picker">
+            <legend>Search by</legend>
+            <label class="mode-option"><input type="radio" name="mode" value="shows" checked> <span>Search By Title</span></label>
+            <label class="mode-option"><input type="radio" name="mode" value="people"> <span>Search By Actor</span></label>
+            </fieldset>
+
+            <div class="search-row">
+            <div class="search-field">
+                <label for="q" id="q-label">Show title</label>
+                <input id="q" name="q" type="search" class="form-control" placeholder="e.g. Severance" autocomplete="off" required>
+            </div>
+            <button type="submit" class="btn btn-primary btn-search">Search</button>
+            </div>
+
+            <button type="button" id="search-clear" class="btn-ghost" hidden>← Back to my shows</button>
+            </form>
+
+            <!-- search results go here -->
+            <div id="home" class="home">
+                <div id="home-feedback" class="feedback-slot"></div>
+
+                <section id="home-watching-section" class="home-section" hidden>
+                    <div class="home-head">
+                        <h2 id="home-watching-title" class="section-title">Currently watching</h2>
+                        <button type="button" id="see-all-watching" class="link-btn">See all →</button>
+                    </div>
+                    <ul id="home-watching" class="poster-grid"></ul>
+                    </section>
+
+                    <section id="home-recent-section" class="home-section" hidden>
+                    <div class="home-head">
+                        <h2 id="home-recent-title" class="section-title">Recently watched</h2>
+                        <button type="button" id="see-all-recent" class="link-btn">See all →</button>
+                    </div>
+                    <ul id="home-recent" class="poster-grid"></ul>
+                </section>
+            </div> 
+
+            <!-- results filter -->
+            <fieldset id="filters" class="filter-card" hidden>
+                <legend>Filter results</legend>
+                <div class="filter-grid">
+                    <div><label for="f-genre" class="field-label">Genre</label><select id="f-genre" class="form-select form-select-sm"></select></div>
+                    <div><label for="f-language" class="field-label">Language</label><select id="f-language" class="form-select form-select-sm"></select></div>
+                    <div><label for="f-year" class="field-label">Premiere year</label><select id="f-year" class="form-select form-select-sm"></select></div>
+                    <div><label for="f-status" class="field-label">Show status</label><select id="f-status" class="form-select form-select-sm"></select></div>
+                    <div>
+                        <label for="f-rating" class="field-label">Minimum rating</label>
+                        <select id="f-rating" class="form-select form-select-sm">
+                            <option value="any">Any rating</option>
+                            <option value="6">6 and up</option>
+                            <option value="7">7 and up</option>
+                            <option value="8">8 and up</option>
+                            <option value="9">9 and up</option>
+                        </select>
+                    </div>
+                    <div class="filter-reset"><button type="button" id="filter-clear" class="btn btn-outline btn-sm">Clear filters</button></div>
+                </div>
+            </fieldset> 
+
+            <div id="search-feedback" class="feedback-slot"></div>
+            <ul id="results" class="poster-grid"></ul>
+        </section>
+
+        <!-- show details -->
+        <section id="view-details" hidden>
+            <button type="button" id="back-btn" class="btn-ghost">← Back to results</button>
+
+            <div id="show-feedback" class="feedback-slot"></div>
+            <div id="show-header" class="show-hero"></div> 
+
+            <!-- tabs for show overview, episodes and cast -->
+            <div id="show-tabs" class="tabs" role="tablist">
+                <button type="button" role="tab" id="tab-overview" class="tab" tabindex="-1">Overview</button>
+                <button type="button" role="tab" id="tab-episodes" class="tab">Episodes <span class="tab-count" id="tab-count-episodes"></span></button>
+                <button type="button" role="tab" id="tab-cast" class="tab" tabindex="-1">Cast <span class="tab-count" id="tab-count-cast"></span></button>
+            </div>
+
+            <section id="overview-section" class="section tab-panel" role="tabpanel" tabindex="0" hidden>
+                <h2 class="section-title">About this show</h2>
+                <p id="overview-summary" class="overview-summary"></p>
+                <dl id="overview-facts" class="facts-grid"></dl>
+            </section>
+
+            <section id="episodes-section" class="section tab-panel" role="tabpanel" tabindex="0">
+                <h2 id="episodes-title" class="section-title">Seasons &amp; binge planner</h2>
+                <div id="episodes-feedback" class="feedback-slot"></div>
+
+                <div id="workspace" class="workspace" hidden>
+                    <div class="workspace-side">
+
+                        <section class="panel">
+                            <h3 id="seasons-title" class="panel-title">Episodes per season</h3>
+                            <label for="season-select" class="field-label">Season</label>
+                            <select id="season-select" class="form-select"></select>
+                            <div id="season-bars" class="season-bars" role="group"></div>
+                            <p class="legend"><span class="swatch swatch-total"></span> episodes <span class="swatch swatch-watched"></span> watched</p>
+                            <details class="table-alt">
+                            <summary>View seasons as a table</summary>
+                            <table id="season-table">
+                                <caption class="visually-hidden">Episodes, runtime and watched count for each season</caption>
+                                <thead><tr><th scope="col">Season</th><th scope="col">Episodes</th><th scope="col">Runtime</th><th scope="col">Watched</th></tr></thead>
+                                <tbody></tbody>
+                            </table>
+                            </details>
+                        </section>
+
+                        <section class="panel">
+                            <h3 id="summary-title" class="panel-title">Season summary</h3>
+                            <p id="season-summary" class="summary-text"></p>
+                            <label for="season-progress" class="field-label">Season progress</label>
+                            <progress id="season-progress" max="100" value="0"></progress>
+                            <p id="next-up" class="next-up"></p>
+                        </section>
+
+                        <form id="plan-form" class="panel" novalidate>
+                            <h3 id="plan-title" class="panel-title">Binge planner</h3>
+
+                            <fieldset class="field-group">
+                                <legend class="field-label">Plan for</legend>
+                                <label class="radio-row"><input type="radio" name="scope" value="season" checked> <span>This season</span></label>
+                                <label class="radio-row"><input type="radio" name="scope" value="series"> <span>Whole series</span></label>
+                            </fieldset>
+
+                            <label class="check-row"><input type="checkbox" id="only-unwatched" checked> <span>Only count episodes I haven’t watched</span></label>
+
+                            <div class="field-pair">
+                                <div>
+                                    <label for="hours-per-day" class="field-label">Hours per day</label>
+                                    <input id="hours-per-day" type="number" class="form-control" min="0.25" max="24" step="0.25" value="2" inputmode="decimal">
+                                </div>
+                                <div>
+                                    <label for="start-date" class="field-label">Start date</label>
+                                    <input id="start-date" type="date" class="form-control">
+                                </div>
+                            </div>
+                            <div class="field-single">
+                                <label for="break-min" class="field-label">Break after each episode (minutes)</label>
+                                <input id="break-min" type="number" class="form-control" min="0" max="60" step="1" value="0" inputmode="numeric">
+                            </div>
+
+                            <div id="plan-result" class="plan-result"></div>
+                        </form>
+                    </div>
+
+                    <div class="workspace-main">
+                        <div class="list-head">
+                            <h3 id="episode-list-title" class="panel-title">Episodes</h3>
+                            <div class="list-actions">
+                                <button type="button" id="mark-season" class="btn btn-accent btn-sm">Mark season watched</button>
+                                <button type="button" id="clear-season" class="btn btn-outline btn-sm">Clear season</button>
+                            </div>
+                        </div>
+                        <ol id="episode-list" class="episode-list"></ol>
+                    </div>
+                </div>
+            </section>
+
+            <section id="cast-section" class="section tab-panel" role="tabpanel" tabindex="0" hidden>
+                <h2 id="cast-title" class="section-title">Cast</h2>
+                <p class="hint">Select an actor to see their other TV shows, then jump straight into one.</p>
+                <div id="cast-feedback" class="feedback-slot"></div>
+                <ul id="cast-grid" class="poster-grid portrait-grid"></ul>
+            </section>
+        </section>
+
+        <!--Recently Watched-->
+        <section id="view-history" hidden>
+            <button type="button" id="history-back" class="btn-ghost">← Back to home</button>
+            <div class="intro">
+                <h1 id="history-title">Recently watched</h1>
+                <p class="intro-info">List of shows you've recently watched</p>
+            </div>
+            <div class="history-tools">
+                <p id="history-summary" class="hint"></p>
+                <button type="button" id="history-clear" class="btn btn-danger-outline btn-sm">Clear history</button>
+            </div>
+            <div id="history-feedback" class="feedback-slot"></div>
+            <ul id="history-grid" class="poster-grid"></ul>
+        </section>
+
+        <!--Watchlist-->
+        <section id="view-watchlist" hidden>
+            <div class="intro">
+                <h1 id="watchlist-title">My watchlist</h1>
+                <p class="intro-info">Shows you saved, with your episode progress. Stored only in this browser.</p>
+            </div>
+            <div id="wl-tools" hidden>
+                <div id="wl-status-filter" class="seg" role="group"></div>
+                    
+                <div class="wl-controls">
+                    <div class="wl-search">
+                        <label for="wl-search" class="field-label">Search my watchlist</label>
+                        <input id="wl-search" type="search" class="form-control form-control-sm" placeholder="Title" autocomplete="off">
+                    </div>
+                    <div>
+                        <label for="wl-sort" class="field-label">Sort by</label>
+                        <select id="wl-sort" class="form-select form-select-sm">
+                            <option value="recent">Recently added</option>
+                            <option value="az">Title A–Z</option>
+                            <option value="progress">Progress</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="wl-collection" class="field-label">Collection</label>
+                        <select id="wl-collection" class="form-select form-select-sm"></select>
+                    </div>
+                </div>
+                <div id="wl-summary" class="hint"></div>
+            </div>
+
+            <div id="watchlist-feedback" class="feedback-slot"></div>
+            <ul id="watchlist-grid" class="watchlist-list"></ul>
+
+            <section id="collections-panel" class="panel collections-panel" hidden>
+                <h2 id="collections-title" class="panel-title">My collections</h2>
+                <p class="hint">Group shows your own way, for example “Weekend shows” or “Rewatch later”. Add a show to a collection from its card above.</p>
+                <form id="collection-form" class="collection-form" novalidate>
+                    <div class="collection-field">
+                        <label for="collection-name" class="field-label">New collection name</label>
+                        <input id="collection-name" type="text" class="form-control" maxlength="60" autocomplete="off">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Create collection</button>
+                </form>
+                <p id="collection-msg" class="collection-msg" role="status"></p>
+                <ul id="collection-list" class="collection-list"></ul>
+            </section>
+        </section>
+    </main>
+
+    <!--Actor Profile Section-->
+    <dialog id="actor-dialog" class="actor-dialog">
+        <div class="dialog-inner">
+            <div class="dialog-head">
+                <div id="actor-profile" class="actor-profile"></div>
+                <button type="button" id="actor-close" class="btn btn-outline btn-sm">Close</button>
+            </div>
+            <div class="dialog-body">
+                <div class="credits-head">
+                    <h2 id="credits-title" class="panel-title">TV credits</h2>
+                    <div class="sort-box">
+                        <label for="credit-sort" class="field-label">Sort by</label>
+                        <select id="credit-sort" class="form-select form-select-sm">
+                            <option value="newest">Newest first</option>
+                            <option value="oldest">Oldest first</option>
+                            <option value="az">Title A–Z</option>
+                        </select>
+                    </div>
+                </div>
+                <p class="hint">Credits come from TVmaze, a television database. This is not a complete movie filmography.</p>
+                <div id="credits-feedback" class="feedback-slot"></div>
+                <ul id="credits-grid" class="poster-grid"></ul>
+                <div id="credits-more" class="load-more" hidden>
+                <button type="button" id="credits-more-btn" class="btn btn-accent"></button>
+                </div>
+            </div>
+        </div>
+    </dialog>
+
+    <div id="announcer" class="visually-hidden" role="status"></div>
+
+    <footer class="site-footer">
+        <div class="container">
+        <p>
+            Show, episode and cast data from <a href="https://www.tvmaze.com/api" target="_blank" rel="noopener">TVmaze</a>
+            (licensed <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA</a>).
+            BingeBuddy is not affiliated with TVmaze. Your watchlist and progress never leave this browser.
+        </p>
+        </div>
+    </footer>
+
+    <script src="js/helpers.js"></script>
+    <script src="js/tvmaze.js"></script>
+    <script src="js/calculator.js"></script>
+    <script src="js/storage.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/search.js"></script>
+    <script src="js/show.js"></script>
+    <script src="js/actor.js"></script>
+    <script src="js/watchlist.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
