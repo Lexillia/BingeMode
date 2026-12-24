@@ -984,6 +984,13 @@ progress::-moz-progress-bar { background: linear-gradient(90deg, #7c3aed, #c084f
   color: #fff; 
 }
 
+.wl-controls { 
+  display: grid; 
+  grid-template-columns: minmax(180px, 1.4fr) repeat(2, minmax(150px, 1fr)) auto; 
+  gap: .75rem; 
+  align-items: end; 
+  margin: .9rem 0 .4rem; 
+}
 .wl-controls > div { min-width: 0; }
 .form-control-sm { min-height: 40px; padding: .4rem .6rem; }
 #wl-summary { margin: .4rem 0 .9rem; }

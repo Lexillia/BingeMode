@@ -145,6 +145,7 @@ function initLanding() {
   const landing = byId("landing");
   if (document.documentElement.classList.contains("skip-landing")) {
     landing.hidden = true; 
+    return;
   }
   document.body.classList.add("has-landing");
   setPageInert(true);
